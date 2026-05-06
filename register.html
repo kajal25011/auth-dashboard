@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Kajal's Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="register-body">
+
+<div class="register-box">
+    <h2>Create Account</h2>
+
+    <form id="registerForm">
+
+        <!-- NAME -->
+        <div class="input-group">
+            <label>Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+            <p class="error" id="nameError"></p>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Enter email">
+            <p class="error" id="emailError"></p>
+        </div>
+
+        <!-- MOBILE -->
+        <div class="input-group">
+            <label>Mobile</label>
+            <input type="text" id="mobile" placeholder="10 digit number">
+            <p class="error" id="mobileError"></p>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="input-group">
+            <label>Password</label>
+            <div style="position:relative;">
+                <input type="password" id="password" placeholder="Strong password">
+                <span onclick="togglePassword('password', this)" 
+                      style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;">
+                    👁
+                </span>
+            </div>
+
+            <!-- RULES -->
+            <ul id="passwordRules" style="font-size:12px; margin-top:8px;">
+                <li id="ruleLength">❌ At least 6 characters</li>
+                <li id="ruleUpper">❌ One uppercase letter</li>
+                <li id="ruleLower">❌ One lowercase letter</li>
+                <li id="ruleNumber">❌ One number</li>
+                <li id="ruleSpecial">❌ One special character</li>
+            </ul>
+
+            <p class="error" id="passError"></p>
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <div style="position:relative;">
+                <input type="password" id="confirmPass" placeholder="Re-enter password">
+                <span onclick="togglePassword('confirmPass', this)" 
+                      style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;">
+                    👁
+                </span>
+            </div>
+            <p class="error" id="confirmError"></p>
+        </div>
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+<script>
+// 👁 SHOW/HIDE PASSWORD
+function togglePassword(id, icon) {
+    let input = document.getElementById(id);
+    if (input.type === "password") {
+        input.type = "text";
+        icon.textContent = "🙈";
+    } else {
+        input.type = "password";
+        icon.textContent = "👁";
+    }
+}
+
+// PASSWORD RULE CHECK
+const passwordInput = document.getElementById("password");
+
+passwordInput.addEventListener("input", function () {
+    let value = passwordInput.value;
+
+    updateRule("ruleLength", value.length >= 6);
+    updateRule("ruleUpper", /[A-Z]/.test(value));
+    updateRule("ruleLower", /[a-z]/.test(value));
+    updateRule("ruleNumber", /[0-9]/.test(value));
+    updateRule("ruleSpecial", /[!@#$%^&*]/.test(value));
+});
+
+function updateRule(id, valid) {
+    let el = document.getElementById(id);
+    el.innerHTML = (valid ? "✅ " : "❌ ") + el.innerText.slice(2);
+    el.style.color = valid ? "lightgreen" : "#ffdddd";
+}
+
+// VALIDATION
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function isValidMobile(mobile) {
+    return /^[0-9]{10}$/.test(mobile);
+}
+
+function isStrongPassword(password) {
+    return (
+        password.length >= 6 &&
+        /[A-Z]/.test(password) &&
+        /[a-z]/.test(password) &&
+        /[0-9]/.test(password) &&
+        /[!@#$%^&*]/.test(password)
+    );
+}
+
+// FORM SUBMIT
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let pass = document.getElementById("password").value.trim();
+    let confirmPass = document.getElementById("confirmPass").value.trim();
+
+    document.querySelectorAll(".error").forEach(e => e.style.display = "none");
+
+    let valid = true;
+
+    if (name === "") {
+        nameError.innerText = "Name required";
+        nameError.style.display = "block";
+        valid = false;
+    }
+
+    if (!isValidEmail(email)) {
+        emailError.innerText = "Invalid email";
+        emailError.style.display = "block";
+        valid = false;
+    }
+
+    if (!isValidMobile(mobile)) {
+        mobileError.innerText = "Enter 10 digit number";
+        mobileError.style.display = "block";
+        valid = false;
+    }
+
+    if (!isStrongPassword(pass)) {
+        passError.innerText = "Password not strong enough";
+        passError.style.display = "block";
+        valid = false;
+    }
+
+    if (pass !== confirmPass) {
+        confirmError.innerText = "Passwords do not match";
+        confirmError.style.display = "block";
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPass", pass);
+
+    alert("Registration successful 🎉");
+    window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

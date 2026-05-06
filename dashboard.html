@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Kajal's Game Zone</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="navbar">
+    <h2>🎮 Kajal's Game Zone</h2>
+    <div>
+        <span id="userEmail">Welcome</span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="welcome-card">
+        <h2 id="welcomeMsg">Dashboard</h2>
+        <p>Play games and enjoy 🎉</p>
+    </div>
+
+    <div class="games-grid">
+
+        <!-- Guess Number -->
+        <div class="game-card">
+            <h3>🎲 Guess Number</h3>
+            <input type="number" id="guessInput" class="game-input" placeholder="1-100">
+            <button class="game-btn" onclick="checkGuess()">Guess</button>
+            <div id="guessResult" class="result"></div>
+            <p>Attempts: <span id="attempts">0</span></p>
+        </div>
+
+        <!-- Click Speed -->
+        <div class="game-card">
+            <h3>🖱 Click Speed</h3>
+            <div id="clickCount" class="counter-display">0</div>
+            <button class="game-btn" onclick="incrementClick()">Click</button>
+            <button class="game-btn" onclick="startClickGame()">Start</button>
+            <div id="clickResult" class="result"></div>
+        </div>
+
+        <!-- Rock Paper Scissors -->
+        <div class="game-card">
+            <h3>✂ Rock Paper Scissors</h3>
+            <div class="choices">
+                <button class="choice-btn" onclick="playRPS('rock')">🪨</button>
+                <button class="choice-btn" onclick="playRPS('paper')">📄</button>
+                <button class="choice-btn" onclick="playRPS('scissors')">✂️</button>
+            </div>
+            <div id="rpsResult" class="result"></div>
+            <p>You: <span id="userScore">0</span> | Computer: <span id="compScore">0</span></p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+// LOGIN CHECK
+window.onload = function () {
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "login.html";
+    }
+
+    let email = localStorage.getItem("userEmail");
+    if (email) {
+        document.getElementById("userEmail").innerText = email;
+        document.getElementById("welcomeMsg").innerText = "Welcome " + email.split('@')[0];
+    }
+};
+
+// LOGOUT
+function logout() {
+    localStorage.clear();
+    window.location.href = "home.html";
+}
+
+// GAME 1
+let randomNumber = Math.floor(Math.random() * 100) + 1;
+let attempts = 0;
+
+function checkGuess() {
+    let guess = parseInt(document.getElementById("guessInput").value);
+    let result = document.getElementById("guessResult");
+
+    if (!guess || guess < 1 || guess > 100) {
+        result.innerHTML = "Enter valid number";
+        return;
+    }
+
+    attempts++;
+    document.getElementById("attempts").innerText = attempts;
+
+    if (guess === randomNumber) {
+        result.innerHTML = "🎉 Correct!";
+        randomNumber = Math.floor(Math.random() * 100) + 1;
+        attempts = 0;
+        document.getElementById("attempts").innerText = 0;
+    } else if (guess < randomNumber) {
+        result.innerHTML = "Too Low";
+    } else {
+        result.innerHTML = "Too High";
+    }
+}
+
+// GAME 2
+let clicks = 0;
+let timerRunning = false;
+
+function incrementClick() {
+    if (timerRunning) {
+        clicks++;
+        document.getElementById("clickCount").innerText = clicks;
+    }
+}
+
+function startClickGame() {
+    if (timerRunning) return;
+
+    clicks = 0;
+    let time = 10;
+    timerRunning = true;
+
+    let timer = setInterval(() => {
+        time--;
+        document.getElementById("clickResult").innerText = "Time: " + time;
+
+        if (time <= 0) {
+            clearInterval(timer);
+            timerRunning = false;
+            document.getElementById("clickResult").innerText = "Score: " + clicks;
+        }
+    }, 1000);
+}
+
+// GAME 3
+let userScore = 0;
+let compScore = 0;
+
+function playRPS(user) {
+    let choices = ["rock", "paper", "scissors"];
+    let comp = choices[Math.floor(Math.random() * 3)];
+
+    let result = document.getElementById("rpsResult");
+
+    if (user === comp) {
+        result.innerHTML = "Tie";
+    } else if (
+        (user === "rock" && comp === "scissors") ||
+        (user === "paper" && comp === "rock") ||
+        (user === "scissors" && comp === "paper")
+    ) {
+        userScore++;
+        result.innerHTML = "You Win";
+    } else {
+        compScore++;
+        result.innerHTML = "You Lose";
+    }
+
+    document.getElementById("userScore").innerText = userScore;
+    document.getElementById("compScore").innerText = compScore;
+}
+</script>
+
+</body>
+</html>

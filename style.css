@@ -1,0 +1,235 @@
+/* GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BODY STYLES */
+body {
+    min-height: 100vh;
+}
+
+/* ===== WELCOME PAGE ===== */
+.welcome-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.main {
+    width: 400px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.main p {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 30px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #667eea;
+    border: 2px solid #667eea;
+}
+
+/* ===== LOGIN PAGE ===== */
+.login-body {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.login-box {
+    width:380px;
+    padding:40px 30px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius:20px;
+    color:white;
+}
+
+.input-group {
+    position:relative;
+    margin:20px 0;
+}
+
+.input-group i {
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+input {
+    width:100%;
+    padding:14px 45px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,0.3);
+    background:rgba(255,255,255,0.2);
+    color:white;
+}
+
+.login-btn {
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    background:white;
+    color:#667eea;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+/* ===== REGISTER PAGE ===== */
+.register-body {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f0f0f0;
+}
+
+.register-box {
+    width:400px;
+    padding:30px;
+    background: linear-gradient(135deg,#2ecc71,#1abc9c);
+    border-radius:16px;
+    color:white;
+}
+
+button {
+    width:100%;
+    margin-top:15px;
+    background:white;
+    color:#1abc9c;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard-body {
+    background:#0f172a;
+    color:white;
+}
+
+.navbar {
+    background: linear-gradient(90deg,#667eea,#764ba2);
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.container {
+    max-width:1200px;
+    margin:30px auto;
+}
+
+.games-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.game-card {
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .main, .login-box, .register-box {
+        width: 90%;
+    }
+    .btn-group {
+        flex-direction: column;
+    }
+}
+/* DASHBOARD FIX */
+.logout-btn {
+    background:white;
+    color:#667eea;
+    border:none;
+    padding:8px 20px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.welcome-card {
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.game-input {
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    background:#0f172a;
+    color:white;
+    border:1px solid #334155;
+}
+
+.game-btn {
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    background:#667eea;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+
+.result {
+    margin-top:10px;
+    padding:10px;
+    text-align:center;
+}
+
+.counter-display {
+    font-size:40px;
+    text-align:center;
+    margin:15px 0;
+}
+
+.choices {
+    display:flex;
+    justify-content:space-around;
+    margin-top:15px;
+}
+
+.choice-btn {
+    font-size:30px;
+    border:none;
+    border-radius:50%;
+    width:60px;
+    height:60px;
+    cursor:pointer;
+}
